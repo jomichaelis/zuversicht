@@ -1,15 +1,93 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+import * as firebase from 'firebase'
 
 Vue.use(Vuex)
 
+firebase.initializeApp({
+  apiKey: 'AIzaSyCazss0S8al5bPtzbYjzOhIbOpdD_FOuRQ',
+  authDomain: 'zuversicht.firebaseapp.com',
+  databaseURL: 'https://zuversicht.firebaseio.com',
+  projectId: 'zuversicht',
+  storageBucket: 'zuversicht.appspot.com',
+  messagingSenderId: '356398122421',
+  appId: '1:356398122421:web:661b338ce7ecda61b645fc'
+})
+
+const firestore = firebase.firestore()
+
 export default new Vuex.Store({
   state: {
+    loading: false,
+    posts: []
   },
   mutations: {
+    setLoading (state, payload) {
+      state.loading = payload
+    },
+    setLoadedPosts (state, payload) {
+      state.posts = payload
+    }
   },
   actions: {
+    uploadPost ({
+      commit
+    }, payload) {
+      commit('setLoading', true)
+      const post = {
+        user: payload.user,
+        title: payload.title,
+        location: payload.location,
+        description: payload.description,
+        showName: payload.showName,
+        valid: false,
+        date: firebase.firestore.Timestamp.now()
+      }
+      const name = post.date.toMillis().toString()
+      firestore.collection('posts').doc(name).set(post)
+        .then(() => {
+          return firebase.storage().ref(`${name}_${payload.image.name}`).put(payload.image)
+        })
+        .then(() => {
+          firebase.storage().ref(`${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
+            firestore.collection('posts').doc(name).set({
+              imageLink: downloadURL
+            }, { merge: true })
+          })
+        })
+        .then(() => {
+          commit('setLoading', false)
+        })
+    },
+    loadPosts ({
+      commit
+    }) {
+      firestore.collection('posts').where('valid', '==', true).get()
+        .then(function (querySnapshot) {
+          const posts = []
+          querySnapshot.forEach(function (doc) {
+            const obj = doc.data()
+            posts.push({
+              id: doc.id,
+              title: obj.title,
+              description: obj.description,
+              location: obj.location,
+              date: obj.date,
+              user: obj.user,
+              showName: obj.showName,
+              imageLink: obj.imageLink
+            })
+          })
+          commit('setLoadedPosts', posts)
+        })
+    }
   },
-  modules: {
+  getters: {
+    getPosts (state) {
+      return state.posts.reverse()
+    },
+    loading (state) {
+      return state.loading
+    }
   }
 })
