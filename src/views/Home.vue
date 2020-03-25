@@ -8,7 +8,7 @@
       <v-layout row wrap>
         <v-flex xs12 sm6 md4 v-for="post in posts" :key="post.id">
           <v-card class="ma-3" max-width="400">
-            <v-img class="white--text align-end" :src="post.imageLink" />
+            <v-img class="white--text align-end" :src="post.imageLink['720']" />
             <v-card-title class="posttitle">{{ post.title }}</v-card-title>
             <v-card-subtitle v-if="post.showName" class="pb-0">von {{ post.user }}</v-card-subtitle>
             <v-card-subtitle v-else class="pb-0">von Unbekannt</v-card-subtitle>
@@ -23,7 +23,11 @@
 
     <v-container v-if="posts.length === 0">
       <v-row justify="center">
-        <v-btn color="primary" outlined to="/upload">Mitmachen</v-btn>
+        <v-progress-circular
+          indeterminate
+          color="primary"
+          class="mt-5"
+        ></v-progress-circular>
       </v-row>
     </v-container>
   </div>
@@ -46,4 +50,7 @@ export default {
 </script>
 
 <style>
+.v-card__text, .v-card__title {
+  word-break: normal !important;
+}
 </style>

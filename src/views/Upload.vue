@@ -93,7 +93,8 @@
           v-else
           size="50px"
           color="primary">done</v-icon>
-        <h1 class="pt-3">Vielen Dank für Ihren Beitrag!</h1>
+        <h1 v-if="loading" class="pt-3">Hochladen...</h1>
+        <h1 v-else class="pt-3">Vielen Dank für Ihren Beitrag!</h1>
         <div class="py-3">Wir überprüfen das noch, dann kommt Ihr Bild online.</div>
         <v-btn :disabled="loading" class="my-3" color="primary" @click="closesheet">Schließen</v-btn>
       </v-sheet>

@@ -49,9 +49,9 @@ export default new Vuex.Store({
           return firebase.storage().ref(`${name}_${payload.image.name}`).put(payload.image)
         })
         .then(() => {
-          firebase.storage().ref(`${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
+          firebase.storage().ref(`${name}_${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
             firestore.collection('posts').doc(name).set({
-              imageLink: downloadURL
+              imageLink: { full: downloadURL }
             }, { merge: true })
           })
         })
