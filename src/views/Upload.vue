@@ -10,14 +10,14 @@
             v-model="user"
             :rules="userRules"
             prepend-icon="person"
-            label="Ihr Name"
+            label="*Ihr Name"
             required />
           <v-file-input
             v-model="image"
             :rules="imageRules"
             accept="image/png, image/jpeg, image/bmp"
             prepend-icon="camera_alt"
-            label="Ihr Bild"
+            label="*Ihr Bild"
             required />
           <v-text-field
             v-model="title"
@@ -42,9 +42,12 @@
             label="Möchten Sie, dass Ihr Name sichtbar ist?"
             required />
           <v-checkbox
+            v-model="instaPermission"
+            label="Sind Sie damit einverstanden, dass St. Laurentius Ihr Bild zeitweise auch auf Instagram und Facebook zeigt?" />
+          <v-checkbox
             v-model="checkbox"
             :rules="[v => !!v || 'Bitte bestätigen Sie das Feld!']"
-            label="Hiermit erklären Sie sich mit den Teilnahmebedingungen einverstanden."
+            label="*Hiermit erklären Sie sich mit den Teilnahmebedingungen einverstanden."
             required />
           <v-btn
             :disabled="!valid"
@@ -123,7 +126,8 @@ export default {
       title: '',
       location: '',
       description: '',
-      showName: false,
+      showName: true,
+      instaPermission: true,
       checkbox: false
     }
   },
@@ -142,7 +146,8 @@ export default {
           title: this.title,
           location: this.location,
           description: this.description,
-          showName: this.showName
+          showName: this.showName,
+          instaPermission: this.instaPermission
         }
         this.$store.dispatch('uploadPost', postData)
       }
