@@ -40,16 +40,17 @@ export default new Vuex.Store({
         location: payload.location,
         description: payload.description,
         showName: payload.showName,
+        instaPermission: payload.instaPermission,
         valid: false,
         date: firebase.firestore.Timestamp.now()
       }
       const name = post.date.toMillis().toString()
       firestore.collection('posts').doc(name).set(post)
         .then(() => {
-          return firebase.storage().ref(`${name}_${payload.image.name}`).put(payload.image)
+          return firebase.storage().ref('posts/' + `${name}_${payload.image.name}`).put(payload.image)
         })
         .then(() => {
-          firebase.storage().ref(`${name}_${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
+          firebase.storage().ref('posts/' + `${name}_${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
             firestore.collection('posts').doc(name).set({
               imageLink: { full: downloadURL }
             }, { merge: true })
