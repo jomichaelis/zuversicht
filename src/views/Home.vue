@@ -4,14 +4,12 @@
       <h1 class="heading" style="color: #6B3689">{{ pageTitle }}</h1>
     </v-layout>
 
-    <v-container>
-      <masonry
-        :cols="{default: 3, 850: 2, 600: 1}"
-        :gutter="{default: '0px'}"
-        >
-        <card v-for="post in posts" :key="post.id" :post="post"/>
-      </masonry>
-    </v-container>
+    <masonry
+      :cols="{default: 4, 1000: 3, 850: 2, 600: 1}"
+      :gutter="{default: '0px'}"
+      >
+      <card v-for="post in posts" :key="post.id" :post="post"/>
+    </masonry>
 
     <v-container v-if="posts.length === 0">
       <v-row justify="center">
