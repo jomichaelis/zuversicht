@@ -59,7 +59,6 @@ export default {
       sidebar: false,
       menuItems: [
         { title: 'Galerie', path: '/', icon: 'home' },
-        { title: 'Beitragen', path: '/upload', icon: 'add_photo_alternate' },
         { title: 'Über', path: '/about', icon: 'info' }
       ]
     }

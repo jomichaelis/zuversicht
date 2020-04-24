@@ -19,7 +19,8 @@ const firestore = firebase.firestore()
 export default new Vuex.Store({
   state: {
     loading: false,
-    posts: []
+    posts: [],
+    votes: 0
   },
   mutations: {
     setLoading (state, payload) {
@@ -27,6 +28,9 @@ export default new Vuex.Store({
     },
     setLoadedPosts (state, payload) {
       state.posts = payload
+    },
+    incrementVotes (state) {
+      state.votes = state.votes + 1
     }
   },
   actions: {
@@ -89,6 +93,9 @@ export default new Vuex.Store({
     },
     loading (state) {
       return state.loading
+    },
+    votes (state) {
+      return state.votes
     }
   }
 })
