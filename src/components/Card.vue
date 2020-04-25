@@ -51,9 +51,11 @@ export default {
     vote (id) {
       this.$store.commit('incrementVotes')
       this.$store.dispatch('addVote', { id: id })
-      console.log('voting for this item', id)
-      console.log(this.$store.getters.votes)
+      if (this.$store.getters.votes === 3) {
+        this.$store.commit('toggleSnackbar')
+      }
       this.voted = true
+      this.$cookies.set('zuversicht', this.$store.getters.votes)
     }
   }
 }

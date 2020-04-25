@@ -40,7 +40,7 @@
       </v-row>
     </v-container>
 
-    <v-snackbar v-model="voted" bottom color="success">
+    <v-snackbar v-model="showSnackbar" bottom color="success">
       Danke! Sie haben nun drei Stimmen verteilt.
     </v-snackbar>
   </div>
@@ -64,6 +64,9 @@ export default {
     },
     voted () {
       return this.$store.getters.votes === 3
+    },
+    showSnackbar () {
+      return this.$store.getters.showSnackbar
     }
   }
 }

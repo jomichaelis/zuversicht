@@ -21,7 +21,8 @@ export default new Vuex.Store({
   state: {
     loading: false,
     posts: [],
-    votes: 0
+    votes: 0,
+    showSnackbar: false
   },
   mutations: {
     setLoading (state, payload) {
@@ -32,6 +33,14 @@ export default new Vuex.Store({
     },
     incrementVotes (state) {
       state.votes = state.votes + 1
+    },
+    setLoadedVotes (state, payload) {
+      if (payload) {
+        state.votes = payload
+      }
+    },
+    toggleSnackbar (state) {
+      state.showSnackbar = true
     }
   },
   actions: {
@@ -124,6 +133,9 @@ export default new Vuex.Store({
     },
     votes (state) {
       return state.votes
+    },
+    showSnackbar (state) {
+      return state.showSnackbar
     }
   }
 })
