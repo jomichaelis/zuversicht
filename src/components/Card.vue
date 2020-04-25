@@ -50,6 +50,7 @@ export default {
   methods: {
     vote (id) {
       this.$store.commit('incrementVotes')
+      this.$store.dispatch('addVote', { id: id })
       console.log('voting for this item', id)
       console.log(this.$store.getters.votes)
       this.voted = true

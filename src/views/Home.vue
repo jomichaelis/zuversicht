@@ -7,7 +7,7 @@
     <v-container>
       <v-layout row>
         <v-flex sm12 md6 offset-md3>
-          <v-alert v-model="alert" border="left" color="#6B3689" dark class="ma-5">
+          <v-alert border="left" color="#6B3689" dark class="ma-5">
             <v-card-title>Abstimmung</v-card-title>
             <v-card-text>
               Wir möchten uns bei allen Teilnehmenden ganz herzlich bedanken und gehen jetzt in die Abstimmungsrunde.
@@ -40,7 +40,7 @@
       </v-row>
     </v-container>
 
-    <v-snackbar v-model="voted" bottom color="success" timeout="5000">
+    <v-snackbar v-model="voted" bottom color="success">
       Danke! Sie haben nun drei Stimmen verteilt.
     </v-snackbar>
   </div>
