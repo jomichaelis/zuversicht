@@ -104,23 +104,16 @@ export default new Vuex.Store({
         vote: payload.id,
         date: firebase.firestore.Timestamp.now()
       }
-      console.log(vote)
       const name = vote.date.toMillis().toString()
       firestore.collection('votes').doc(name).set(vote)
         .then(() => {
           commit('setLoading', false)
-        })
-        .catch((error) => {
-          console.error(error)
         })
       firestore.collection('posts').doc(payload.id).set(
         { votes: increment }, { merge: true }
       )
         .then(() => {
           commit('setLoading', false)
-        })
-        .catch((error) => {
-          console.error(error)
         })
     }
   },

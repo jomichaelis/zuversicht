@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "zuversicht"
+  },
+  "targets": {
+    "zuversicht": {
+      "hosting": {
+        "contribute": [
+          "dev-zuversicht"
+        ],
+        "vote": [
+          "zuversicht"
+        ]
+      }
+    }
   }
 }

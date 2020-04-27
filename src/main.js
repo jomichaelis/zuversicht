@@ -20,7 +20,6 @@ new Vue({
   vuetify,
   created () {
     this.$store.dispatch('loadPosts')
-    console.log(this.$cookies.get('zuversicht'))
     this.$store.commit('setLoadedVotes', parseInt(this.$cookies.get('zuversicht')))
   },
   render: h => h(App)
