@@ -1,6 +1,7 @@
 # zuversicht
 
-This project is deployed to [zuversicht.web.app / zuversicht.firebaseapp.com](https://zuversicht.web.app/).
+This project is deployed to [zuversicht.web.app / zuversicht.firebaseapp.com](https://zuversicht.web.app/).<br>
+The contribution-site is available here: [dev-zuversicht.web.app / dev-zuversicht.firebaseapp.com](https://dev-zuversicht.web.app).
 
 ## Project setup
 ```[zsh]
