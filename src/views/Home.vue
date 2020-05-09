@@ -11,7 +11,7 @@
             <v-card-title>Abstimmung</v-card-title>
             <v-card-text>
               Wir möchten uns bei allen Teilnehmenden ganz herzlich bedanken und gehen jetzt in die Abstimmungsrunde.
-              <br>Bis zum 5. Mai 2020 dürfen Sie gerne drei Stimmen an Ihre Favoriten-Bilder verteilen.
+              <br>Bis zum 10. Mai 2020 dürfen Sie gerne drei Stimmen an Ihre Favoriten-Bilder verteilen.
               <br>Welche Bilder strahlen für Sie am meisten Zuversicht und Hoffnung aus?
             </v-card-text>
           </v-alert>
