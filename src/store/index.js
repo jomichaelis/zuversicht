@@ -15,14 +15,11 @@ firebase.initializeApp({
 })
 
 const firestore = firebase.firestore()
-const increment = firebase.firestore.FieldValue.increment(1)
 
 export default new Vuex.Store({
   state: {
     loading: false,
-    posts: [],
-    votes: 0,
-    showSnackbar: false
+    posts: []
   },
   mutations: {
     setLoading (state, payload) {
@@ -30,90 +27,23 @@ export default new Vuex.Store({
     },
     setLoadedPosts (state, payload) {
       state.posts = payload
-    },
-    incrementVotes (state) {
-      state.votes = state.votes + 1
-    },
-    setLoadedVotes (state, payload) {
-      if (payload) {
-        state.votes = payload
-      }
-    },
-    toggleSnackbar (state) {
-      state.showSnackbar = true
     }
   },
   actions: {
-    uploadPost ({
-      commit
-    }, payload) {
-      commit('setLoading', true)
-      const post = {
-        user: payload.user,
-        title: payload.title,
-        location: payload.location,
-        description: payload.description,
-        showName: payload.showName,
-        instaPermission: payload.instaPermission,
-        valid: false,
-        date: firebase.firestore.Timestamp.now()
-      }
-      const name = post.date.toMillis().toString()
-      firestore.collection('posts').doc(name).set(post)
-        .then(() => {
-          return firebase.storage().ref('posts/' + `${name}_${payload.image.name}`).put(payload.image)
-        })
-        .then(() => {
-          firebase.storage().ref('posts/' + `${name}_${payload.image.name}`).getDownloadURL().then(function (downloadURL) {
-            firestore.collection('posts').doc(name).set({
-              imageLink: { full: downloadURL }
-            }, { merge: true })
-          })
-        })
-        .then(() => {
-          commit('setLoading', false)
-        })
-    },
     loadPosts ({
       commit
     }) {
-      firestore.collection('posts').where('valid', '==', true).get()
+      firestore.collection('posts').orderBy('votes').get()
         .then(function (querySnapshot) {
           const posts = []
           querySnapshot.forEach(function (doc) {
             const obj = doc.data()
             posts.push({
               id: doc.id,
-              title: obj.title,
-              description: obj.description,
-              location: obj.location,
-              date: obj.date,
-              user: obj.user,
-              showName: obj.showName,
-              imageLink: obj.imageLink
+              ...obj
             })
           })
           commit('setLoadedPosts', posts)
-        })
-    },
-    addVote ({
-      commit
-    }, payload) {
-      commit('setLoading', true)
-      const vote = {
-        vote: payload.id,
-        date: firebase.firestore.Timestamp.now()
-      }
-      const name = vote.date.toMillis().toString()
-      firestore.collection('votes').doc(name).set(vote)
-        .then(() => {
-          commit('setLoading', false)
-        })
-      firestore.collection('posts').doc(payload.id).set(
-        { votes: increment }, { merge: true }
-      )
-        .then(() => {
-          commit('setLoading', false)
         })
     }
   },
@@ -123,12 +53,6 @@ export default new Vuex.Store({
     },
     loading (state) {
       return state.loading
-    },
-    votes (state) {
-      return state.votes
-    },
-    showSnackbar (state) {
-      return state.showSnackbar
     }
   }
 })

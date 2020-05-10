@@ -5,14 +5,10 @@ import router from './router'
 import store from './store'
 import vuetify from './plugins/vuetify'
 import VueMasonry from 'vue-masonry-css'
-import VueCookies from 'vue-cookies'
 
 Vue.config.productionTip = false
 
 Vue.use(VueMasonry)
-Vue.use(VueCookies)
-
-Vue.$cookies.config('14d')
 
 new Vue({
   router,
@@ -20,7 +16,6 @@ new Vue({
   vuetify,
   created () {
     this.$store.dispatch('loadPosts')
-    this.$store.commit('setLoadedVotes', parseInt(this.$cookies.get('zuversicht')))
   },
   render: h => h(App)
 }).$mount('#app')

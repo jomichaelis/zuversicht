@@ -3,10 +3,7 @@
     <v-img class="white--text align-end" :src="post.imageLink['720']" />
     <v-card-title class="posttitle">{{ post.title }}</v-card-title>
     <v-card-actions>
-      <v-btn color="primary" @click="vote(post.id)" :disabled="disabled">
-        <v-icon v-if="voted">check</v-icon>
-        {{ buttontext }}
-      </v-btn>
+      <v-card-subtitle>{{ rank+1 }}. Platz, {{ post.votes }} Stimmen</v-card-subtitle>
       <v-spacer></v-spacer>
       <v-btn icon @click="show = !show" >
         <v-icon>{{ show ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</v-icon>
@@ -31,12 +28,10 @@
 <script>
 export default {
   name: 'Card',
-  props: ['post'],
+  props: ['post', 'rank'],
   data () {
     return {
-      show: false,
-      dialog: false,
-      voted: false
+      show: false
     }
   },
   computed: {
