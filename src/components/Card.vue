@@ -1,6 +1,6 @@
 <template>
   <v-card class="ma-5" style="margin-bottom: 40px !important;">
-    <v-img class="white--text align-end" :src="post.imageLink['720']" />
+    <v-img class="white--text align-end" :src="imageSrc" />
     <v-card-title class="posttitle">{{ post.title }}</v-card-title>
     <v-card-actions>
       <v-card-subtitle>{{ rank+1 }}. Platz, {{ post.votes }} Stimmen</v-card-subtitle>
@@ -35,22 +35,8 @@ export default {
     }
   },
   computed: {
-    disabled () {
-      return this.voted || this.$store.getters.votes === 3
-    },
-    buttontext () {
-      return this.voted ? 'Abgestimmt' : 'Abstimmen'
-    }
-  },
-  methods: {
-    vote (id) {
-      this.$store.commit('incrementVotes')
-      this.$store.dispatch('addVote', { id: id })
-      if (this.$store.getters.votes === 3) {
-        this.$store.commit('toggleSnackbar')
-      }
-      this.voted = true
-      this.$cookies.set('zuversicht', this.$store.getters.votes)
+    imageSrc () {
+      return process.env.BASE_URL + this.post.imageLink['720']
     }
   }
 }

@@ -34,7 +34,7 @@
               <v-list-item-avatar color="grey darken-3">
                 <v-img
                   class="elevation-6"
-                  src="https://firebasestorage.googleapis.com/v0/b/zuversicht.appspot.com/o/Volker_Metzler_Pfarramt3.jpg?alt=media&token=86c1bf18-0d0b-438c-93ff-5914a2d41e43"
+                  src="img/volker-metzler.jpg"
                 ></v-img>
               </v-list-item-avatar>
 

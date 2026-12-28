@@ -14,8 +14,5 @@ new Vue({
   router,
   store,
   vuetify,
-  created () {
-    this.$store.dispatch('loadPosts')
-  },
   render: h => h(App)
 }).$mount('#app')
