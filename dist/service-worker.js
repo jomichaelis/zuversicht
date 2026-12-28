@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/precache-manifest.7d89aef1094e1ff35e8e107305f4396f.js"
+  "/precache-manifest.5a965fbcbeba8772f4e4457fd38e5c59.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "zuversicht"});

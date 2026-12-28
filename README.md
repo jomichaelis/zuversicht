@@ -2,8 +2,9 @@
 
 Standalone, static Vue app for the Zuversicht photo gallery (formerly zuversicht.jomichaelis.de on Firebase).
 No backend and no Firebase: posts live in `src/data/posts.json`, images in `public/img/`.
-The project is finished, `dist/` contains the final build and can be served by any static host
-(use a rewrite of all paths to `/index.html`, the router uses history mode).
+The project is finished, `dist/` contains the final build. It is published to GitHub Pages at
+[zuversicht.jomichaelis.de](https://zuversicht.jomichaelis.de) by `.github/workflows/pages.yml` on every push to `main`.
+`dist/404.html` is a copy of `index.html`, so deep links like `/about` work with the history-mode router.
 
 ```
 npm install

@@ -1,5 +1,9 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
+    "revision": "59d4d6e0e9abf10f3847173f5bfdabc3",
+    "url": "/CNAME"
+  },
+  {
     "revision": "0f3ab0083024f95a27cc",
     "url": "/css/app.3f4afb9c.css"
   },
